@@ -41,7 +41,7 @@ contract SimpleAuction {
     function withdraw() external returns (bool) {
         uint256 amount = pendingReturns[msg.sender];
         if (amount > 0) {
-            // Zero the balance before the call to prevent reentrancy
+            // Zero the balance before the call to prevent re-entry
             pendingReturns[msg.sender] = 0;
 
             (bool success, ) = payable(msg.sender).call{value: amount}("");
